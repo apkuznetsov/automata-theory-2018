@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EmptyInputExceptionMessage" xml:space="preserve">
+    <value>Пустая строка. Введите оператор: WITH &lt;переменная&gt; DO &lt;оператор присваивания&gt;;</value>
+  </data>
+  <data name="StateIdentifier1ExceptionMessage" xml:space="preserve">
+    <value>Идентификатор может заканчиваться пробелом, точкой или запятой.</value>
+  </data>
+  <data name="StateSpace2ExceptionMessage" xml:space="preserve">
+    <value>После переменной ожидается пробел, запятая или ключевое слово DO.</value>
+  </data>
+  <data name="WrongIdentifierFirstSymbolExceptionMessage" xml:space="preserve">
+    <value>Идентификатор должен начинаться с буквы или знака подчёркивания.</value>
+  </data>
+  <data name="StateIdentifier2ExceptionMessage" xml:space="preserve">
+    <value>После составного идентификатора ожидается пробел или запятая.</value>
+  </data>
+  <data name="StateIdentifier3ExceptionMessage" xml:space="preserve">
+    <value>После левого операнда ожидается пробел, открывающая скобка или двоеточие.</value>
+  </data>
+  <data name="StateColonExceptionMessage" xml:space="preserve">
+    <value>После двоеточия ожидается знак равенства.</value>
+  </data>
+  <data name="StateClosedSquareBracket1ExceptionMessage" xml:space="preserve">
+    <value>После закрывающей скобки ожидается пробел, двоеточие или открывающая скобка.</value>
+  </data>
+  <data name="StateEqualsSignExceptionMessage" xml:space="preserve">
+    <value>После знака равенства ожидается идентификатор, константа, апостроф или знак.</value>
+  </data>
+  <data name="StateIdentifier5ExceptionMessage" xml:space="preserve">
+    <value>После идентификатора правой части ожидается пробел, скобка, арифметическая операция или точка с запятой.</value>
+  </data>
+  <data name="StateFromOneToNine2ExceptionMessage" xml:space="preserve">
+    <value>В числе ожидается цифра, точка, экспонента, пробел, операция или точка с запятой.</value>
+  </data>
+  <data name="IsNotOneToNineExceptionMessage" xml:space="preserve">
+    <value>После знака ожидается цифра от 1 до 9.</value>
+  </data>
+  <data name="StateZero2ExceptionMessage" xml:space="preserve">
+    <value>После нуля ожидается точка, пробел, арифметическая операция или точка с запятой.</value>
+  </data>
+  <data name="StateSpace6Message" xml:space="preserve">
+    <value>После правой части ожидается пробел, арифметическая операция, div, mod, скобка или точка с запятой.</value>
+  </data>
+  <data name="StateSingleQuotationMark2ExceptionMessage" xml:space="preserve">
+    <value>После закрывающего апострофа ожидается пробел или точка с запятой.</value>
+  </data>
+  <data name="StateDot2ExceptionMessage" xml:space="preserve">
+    <value>После точки ожидается цифра или знак экспоненты.</value>
+  </data>
+  <data name="StateNumbersExceptionMessage" xml:space="preserve">
+    <value>В дробной части ожидается цифра, экспонента, пробел, операция или точка с запятой.</value>
+  </data>
+  <data name="StateEExceptionMessage" xml:space="preserve">
+    <value>После буквы экспоненты ожидается цифра, знак или пробел.</value>
+  </data>
+  <data name="StateFromOneToNine4ExceptionMessage" xml:space="preserve">
+    <value>В показателе экспоненты ожидается цифра, пробел, операция или точка с запятой.</value>
+  </data>
+  <data name="TrailingInputExceptionMessage" xml:space="preserve">
+    <value>После точки с запятой остались необработанные символы.</value>
+  </data>
+  <data name="WrongSymbOfResWordExceptionMessage" xml:space="preserve">
+    <value>Неверный символ ключевого слова.</value>
+  </data>
+  <data name="IsNotWhSpExceptionMessage" xml:space="preserve">
+    <value>Ожидается пробел.</value>
+  </data>
+  <data name="IsNotWhSpIdentAndIntConstExceptionMessage" xml:space="preserve">
+    <value>В индексных скобках ожидается идентификатор, целая константа, знак или пробел.</value>
+  </data>
+  <data name="IsNotWhSpIdentAndClSqBrExceptionMessage" xml:space="preserve">
+    <value>В скобках ожидается идентификатор, символ, пробел или закрывающая скобка.</value>
+  </data>
+  <data name="IsNotWhSpNumbAndClSqBrExceptionMessage" xml:space="preserve">
+    <value>В скобках ожидается цифра, пробел или закрывающая скобка.</value>
+  </data>
+  <data name="IsNotWhSpAndClSqBrExceptionMessage" xml:space="preserve">
+    <value>Ожидается пробел или закрывающая скобка.</value>
+  </data>
+  <data name="IsNotWhSpOrOpsOrSemicolonExceptionMessage" xml:space="preserve">
+    <value>Ожидается пробел, арифметическая операция или точка с запятой.</value>
+  </data>
+  <data name="IdentifierTooLongExceptionMessage" xml:space="preserve">
+    <value>Длина идентификатора превышает {0} символов.</value>
+  </data>
+  <data name="IntegerConstantOutOfRangeExceptionMessage" xml:space="preserve">
+    <value>Целая константа вне диапазона от {0} до {1}.</value>
+  </data>
+  <data name="MalformedIntegerConstantExceptionMessage" xml:space="preserve">
+    <value>Целая константа не разобрана как число.</value>
+  </data>
+  <data name="MatchedIdentWithResWordExceptionMessage" xml:space="preserve">
+    <value>Идентификатор совпадает с ключевым словом «{0}».</value>
+  </data>
+  <data name="InvalidStatementMessage" xml:space="preserve">
+    <value>Неверный оператор. Оператор имеет вид: WITH &lt;переменная&gt; DO &lt;оператор присваивания&gt;;</value>
+  </data>
+</root>

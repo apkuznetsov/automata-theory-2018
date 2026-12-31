@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Анализатор автоматного языка операторов присоединения</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Язык:</value>
+  </data>
+  <data name="LanguageRu" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="LanguageEn" xml:space="preserve">
+    <value>Английский</value>
+  </data>
+  <data name="ThemeToggle" xml:space="preserve">
+    <value>Тёмная тема</value>
+  </data>
+  <data name="InputGroupHeader" xml:space="preserve">
+    <value>Ввод строки</value>
+  </data>
+  <data name="InputWatermark" xml:space="preserve">
+    <value>например: WITH A DO B := 18.1 + D;</value>
+  </data>
+  <data name="Analyze" xml:space="preserve">
+    <value>Анализировать</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="PresetLabel" xml:space="preserve">
+    <value>Примеры:</value>
+  </data>
+  <data name="OutputLabel" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+  <data name="TablesLabel" xml:space="preserve">
+    <value>Таблица идентификаторов и констант</value>
+  </data>
+  <data name="Author" xml:space="preserve">
+    <value>Кузнецов, группа 6213 (2018)</value>
+  </data>
+  <data name="Identifiers" xml:space="preserve">
+    <value>Идентификаторы</value>
+  </data>
+  <data name="IntConstants" xml:space="preserve">
+    <value>Целые константы</value>
+  </data>
+  <data name="AnyConstants" xml:space="preserve">
+    <value>Константы любые</value>
+  </data>
+  <data name="NoneValue" xml:space="preserve">
+    <value>нет</value>
+  </data>
+  <data name="PositionHint" xml:space="preserve">
+    <value>Позиция в строке: {0}</value>
+  </data>
+  <data name="EmptyInput" xml:space="preserve">
+    <value>Введите любую строку.</value>
+  </data>
+  <data name="InvalidStatement" xml:space="preserve">
+    <value>Неверный оператор. Оператор имеет вид: WITH &lt;переменная&gt; DO &lt;оператор присваивания&gt;;</value>
+  </data>
+  <data name="AboutText" xml:space="preserve">
+    <value>Автоматный разбор цепочек языка операторов присоединения языка Turbo Pascal.
+
+WITH &lt;переменная&gt; DO &lt;оператор присваивания&gt;;
+&lt;переменная&gt; ::= &lt;идентификатор&gt; [ , &lt;идентификатор&gt; ] | &lt;идентификатор&gt; . &lt;идентификатор&gt;
+&lt;оператор присваивания&gt; ::= &lt;левая часть&gt; := &lt;правая часть&gt;
+&lt;левая часть&gt; ::= &lt;идентификатор&gt; [ { [ &lt;идентификатор&gt; ] [ &lt;целая константа&gt; ] } ]
+&lt;правая часть&gt; ::= &lt;оператор&gt; [ &lt;операция&gt; &lt;оператор&gt; ]
+&lt;операция&gt; ::= + | - | / | * | div | mod
+
+Идентификатор начинается с буквы или подчёркивания, не длиннее 8 символов и не совпадает с ключевыми словами WITH, DO, div, mod. Целая константа — от -32768 до +32767.
+Строятся таблицы идентификаторов и констант; при отказе указывается позиция в строке.</value>
+  </data>
+</root>

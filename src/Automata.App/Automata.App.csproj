@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Automata.App</AssemblyName>
+    <RootNamespace>Automata.App</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NeutralResourcesLanguage>ru</NeutralResourcesLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Automata.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Automata.Analyzer\Automata.Analyzer.csproj" />
+  </ItemGroup>
+
+</Project>

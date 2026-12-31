@@ -1,14 +1,17 @@
-﻿using App.Properties;
+﻿using Automata.Analyzer.Properties;
 using System;
 using System.Text;
 
-namespace App
+namespace Automata.Analyzer
 {
     public static class Analyzer
     {
-        private static readonly int LENGTH_OF_IDENT = 8;
-        private static readonly int MIN_INT = -32768;
-        private static readonly int MAX_INT = 32767;
+        private const int LENGTH_OF_IDENT = 8;
+        /// <summary>Слово, которое не может быть идентификатором.</summary>
+        private static readonly string[] ReservedWords = { "WITH", "DO", "div", "mod" };
+
+        private const int MIN_INT = -32768;
+        private const int MAX_INT = 32767;
 
         private enum States
         {
@@ -25,7 +28,38 @@ namespace App
             PlusOrMinus, Finish
         };
 
-        public static bool Analyze(
+        /// <summary>
+        /// Разбор цепочки автоматного языка операторов присоединения.
+        /// Возвращает таблицы идентификаторов и констант либо описание отказа
+        /// с указанием позиции в строке.
+        /// </summary>
+        public static AnalysisResult Analyze(string input)
+        {
+            if (input == null)
+            {
+                throw new ArgumentNullException(nameof(input));
+            }
+
+            StringBuilder identifiers = new StringBuilder();
+            StringBuilder intConstants = new StringBuilder();
+            StringBuilder anyConstants = new StringBuilder();
+            int position = 0;
+
+            try
+            {
+                bool succeeded = Analyze(input, out position, out identifiers, out intConstants, out anyConstants);
+
+                return AnalysisResult.From(succeeded, identifiers, intConstants, anyConstants);
+            }
+            catch (AnalyzerException failure)
+            {
+                failure.Position = position;
+
+                return AnalysisResult.FromFailure(failure, position, identifiers, intConstants, anyConstants);
+            }
+        }
+
+        internal static bool Analyze(
             string str,
             out int currPos,
             out StringBuilder sbForIdents,
@@ -38,6 +72,11 @@ namespace App
             sbForAnyConsts = new StringBuilder();
 
             int len = str.Length;
+
+            if (len == 0)
+            {
+                throw new EmptyInputException(Resources.EmptyInputExceptionMessage);
+            }
             int counter;
 
             States state = States.Start;
@@ -45,9 +84,7 @@ namespace App
             currPos = 0;
 
             int startOfIdent = 0;
-            int endOfIdent = 0;
             int startOfInt = -1;
-            int endOfInt = -1;
 
             string newLine = Environment.NewLine;
 
@@ -58,19 +95,19 @@ namespace App
                 switch (state)
                 {
                     case States.Start:
-                        ByLettOfResWord(symb, out state, States.W, 'W');
+                        ByReservedWordLetter(symb, out state, States.W, 'W');
                         break;
 
                     case States.W:
-                        ByLettOfResWord(symb, out state, States.I1, 'I');
+                        ByReservedWordLetter(symb, out state, States.I1, 'I');
                         break;
 
                     case States.I1:
-                        ByLettOfResWord(symb, out state, States.T, 'T');
+                        ByReservedWordLetter(symb, out state, States.T, 'T');
                         break;
 
                     case States.T:
-                        ByLettOfResWord(symb, out state, States.H, 'H');
+                        ByReservedWordLetter(symb, out state, States.H, 'H');
                         break;
 
                     case States.H:
@@ -86,7 +123,6 @@ namespace App
 
                     case States.Identifier1:
                         {
-                            ++endOfIdent;
                             if (char.IsLetterOrDigit(symb) || symb == '_')
                             {
                                 state = States.Identifier1;
@@ -94,9 +130,8 @@ namespace App
                             }
                             else
                             {
-                                ++endOfIdent; // посколку два символа: "\r\n"
                                 sbForIdents.Append(newLine);
-                                CheckIdent(startOfIdent, endOfIdent, ref currPos, sbForIdents, ref state);
+                                CheckIdent(startOfIdent, ref currPos, sbForIdents, ref state);
 
                                 switch (symb)
                                 {
@@ -113,7 +148,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateIdentifier1Exception(Resources.StateIdentifier1ExceptionMessage);
                                 }
                             }
@@ -125,7 +159,7 @@ namespace App
                             if (ByWhSpAndIdent(symb, out state, States.Comma, States.Identifier1))
                             {
                                 sbForIdents.Append(symb);
-                                startOfIdent = ++endOfIdent;
+                                startOfIdent = sbForIdents.Length - 1;
                             }
                         }
                         break;
@@ -144,7 +178,6 @@ namespace App
                                     state = States.D1;
                                     break;
                                 default:
-                                    state = States.Error;
                                     throw new StateSpace2Exception(Resources.StateSpace2ExceptionMessage);
                             }
                         }
@@ -156,11 +189,10 @@ namespace App
                             {
                                 state = States.Identifier2;
                                 sbForIdents.Append(symb);
-                                startOfIdent = ++endOfIdent;
+                                startOfIdent = sbForIdents.Length - 1;
                             }
                             else
                             {
-                                state = States.Error;
                                 throw new WrongIdentifierFirstSymbolException(Resources.WrongIdentifierFirstSymbolExceptionMessage);
                             }
                         }
@@ -168,7 +200,6 @@ namespace App
 
                     case States.Identifier2:
                         {
-                            endOfIdent++;
                             if (char.IsLetterOrDigit(symb) || symb == '_')
                             {
                                 state = States.Identifier2;
@@ -176,9 +207,8 @@ namespace App
                             }
                             else
                             {
-                                ++endOfIdent;
                                 sbForIdents.Append(newLine);
-                                CheckIdent(startOfIdent, endOfIdent, ref currPos, sbForIdents, ref state);
+                                CheckIdent(startOfIdent, ref currPos, sbForIdents, ref state);
 
                                 switch (symb)
                                 {
@@ -189,7 +219,6 @@ namespace App
                                         state = States.Comma;
                                         break;
                                     default:
-                                        state = States.Error;
                                         throw new StateIdentifier2Exception(Resources.StateIdentifier2ExceptionMessage);
                                 }
                             }
@@ -197,7 +226,7 @@ namespace App
                         break;
 
                     case States.D1:
-                        ByLettOfResWord(symb, out state, States.O1, 'O');
+                        ByReservedWordLetter(symb, out state, States.O1, 'O');
                         break;
 
                     case States.O1:
@@ -209,14 +238,13 @@ namespace App
                             if (ByWhSpAndIdent(symb, out state, States.Space3, States.Identifier3))
                             {
                                 sbForIdents.Append(symb);
-                                startOfIdent = ++endOfIdent;
+                                startOfIdent = sbForIdents.Length - 1;
                             }
                         }
                         break;
 
                     case States.Identifier3:
                         {
-                            ++endOfIdent;
                             if (char.IsLetterOrDigit(symb) || symb == '_')
                             {
                                 state = States.Identifier3;
@@ -224,9 +252,8 @@ namespace App
                             }
                             else
                             {
-                                ++endOfIdent;
                                 sbForIdents.Append(newLine);
-                                CheckIdent(startOfIdent, endOfIdent, ref currPos, sbForIdents, ref state);
+                                CheckIdent(startOfIdent, ref currPos, sbForIdents, ref state);
 
                                 switch (symb)
                                 {
@@ -243,7 +270,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateIdentifier3Exception(Resources.StateIdentifier3ExceptionMessage);
                                 }
                             }
@@ -258,7 +284,6 @@ namespace App
                             }
                             else
                             {
-                                state = States.Error;
                                 throw new StateColonException(Resources.StateColonExceptionMessage);
                             }
                         }
@@ -276,8 +301,11 @@ namespace App
                                     state = States.Colon;
                                     break;
 
+                                case '[':
+                                    state = States.OpenSquareBracket1;
+                                    break;
+
                                 default:
-                                    state = States.Error;
                                     throw new StateClosedSquareBracket1Exception(Resources.StateClosedSquareBracket1ExceptionMessage);
                             }
                         }
@@ -289,45 +317,40 @@ namespace App
                             if (counter > 0)
                             {
                                 sbForIdents.Append(symb);
-                                startOfIdent = ++endOfIdent;
+                                startOfIdent = sbForIdents.Length - 1;
                             }
                             else if (counter < 0)
                             {
                                 sbForIntConsts.Append(symb);
-                                startOfInt = ++endOfInt;
+                                startOfInt = sbForIntConsts.Length - 1;
                             }
-                            else { }
                         }
                         break;
 
                     case States.Identifier4:
                         {
-                            ++endOfIdent;
                             if (ByWhSpIdentAndClSqBr(symb, out state, States.Space4, States.Identifier4, States.ClosedSquareBracket1))
                             {
                                 sbForIdents.Append(symb);
                             }
                             else
                             {
-                                ++endOfIdent;
                                 sbForIdents.Append(newLine);
-                                CheckIdent(startOfIdent, endOfIdent, ref currPos, sbForIdents, ref state);
+                                CheckIdent(startOfIdent, ref currPos, sbForIdents, ref state);
                             }
                         }
                         break;
 
                     case States.FromOneToNine1:
                         {
-                            ++endOfInt;
                             if (ByWhSpNumbAndClSqBr(symb, out state, States.Space4, States.FromOneToNine1, States.ClosedSquareBracket1))
                             {
                                 sbForIntConsts.Append(symb);
                             }
                             else
                             {
-                                ++endOfInt;
                                 sbForIntConsts.Append(newLine);
-                                CheckInt(startOfInt, endOfInt, ref currPos, sbForIntConsts, ref state);
+                                CheckInt(startOfInt, ref currPos, sbForIntConsts, ref state);
                             }
                         }
                         break;
@@ -336,14 +359,12 @@ namespace App
                         {
                             ByFromOneToNine(symb, out state, States.FromOneToNine1);
                             sbForIntConsts.Append(symb);
-                            ++endOfInt;
                         }
                         break;
 
                     case States.Zero1:
                         {
                             sbForIntConsts.Append(newLine);
-                            endOfInt = endOfInt + 2;
                             ByWhSpAndClSqBr(symb, out state, States.Space4, States.ClosedSquareBracket1);
                         }
                         break;
@@ -358,7 +379,7 @@ namespace App
                             {
                                 state = States.Identifier5;
                                 sbForIdents.Append(symb);
-                                startOfIdent = ++endOfIdent;
+                                startOfIdent = sbForIdents.Length - 1;
                             }
                             else if (symb == '0')
                             {
@@ -394,7 +415,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateEqualsSignException(Resources.StateEqualsSignExceptionMessage);
                                 }
                             }
@@ -403,7 +423,6 @@ namespace App
 
                     case States.Identifier5:
                         {
-                            ++endOfIdent;
                             if (char.IsLetterOrDigit(symb) || symb == '_')
                             {
                                 state = States.Identifier5;
@@ -411,9 +430,8 @@ namespace App
                             }
                             else
                             {
-                                ++endOfIdent;
                                 sbForIdents.Append(newLine);
-                                CheckIdent(startOfIdent, endOfIdent, ref currPos, sbForIdents, ref state);
+                                CheckIdent(startOfIdent, ref currPos, sbForIdents, ref state);
 
                                 switch (symb)
                                 {
@@ -437,7 +455,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateIdentifier5Exception(Resources.StateIdentifier5ExceptionMessage);
                                 }
                             }
@@ -496,7 +513,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateFromOneToNine2Exception(Resources.StateFromOneToNine2ExceptionMessage);
                                 }
 
@@ -512,7 +528,7 @@ namespace App
                                 state = States.FromOneToNine2;
                                 sbForAnyConsts.Append(symb);
                             }
-                            switch (symb)
+                            else switch (symb)
                             {
                                 case '.':
                                     state = States.Dot2;
@@ -520,7 +536,6 @@ namespace App
                                     break;
 
                                 default:
-                                    state = States.Error;
                                     throw new IsNotOneToNineException(Resources.IsNotOneToNineExceptionMessage);
                             }
                         }
@@ -553,7 +568,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateZero2Exception(Resources.StateZero2ExceptionMessage);
                                 }
 
@@ -577,6 +591,10 @@ namespace App
                                     state = States.EqualsSign;
                                     break;
 
+                                case '[':
+                                    state = States.OpenSquareBracket2;
+                                    break;
+
                                 case 'd':
                                     state = States.D2;
                                     break;
@@ -590,7 +608,6 @@ namespace App
                                     break;
 
                                 default:
-                                    state = States.Error;
                                     throw new StateSpace6Exception(Resources.StateSpace6Message);
                             }
                         }
@@ -602,14 +619,13 @@ namespace App
                             if (counter > 0)
                             {
                                 sbForIdents.Append(symb);
-                                startOfIdent = ++endOfIdent;
+                                startOfIdent = sbForIdents.Length - 1;
                             }
                             else if (counter < 0)
                             {
                                 sbForIntConsts.Append(symb);
-                                startOfInt = ++endOfInt;
+                                startOfInt = sbForIntConsts.Length - 1;
                             }
-                            else { }
                         }
                         break;
 
@@ -626,7 +642,6 @@ namespace App
                                     break;
 
                                 default:
-                                    state = States.Error;
                                     throw new StateSingleQuotationMark2Exception(Resources.StateSingleQuotationMark2ExceptionMessage);
                             }
                         }
@@ -665,7 +680,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateDot2Exception(Resources.StateDot2ExceptionMessage);
                                 }
                             }
@@ -673,41 +687,37 @@ namespace App
                         break;
 
                     case States.D2:
-                        ByLettOfResWord(symb, out state, States.I2, 'i');
+                        ByReservedWordLetter(symb, out state, States.I2, 'i');
                         break;
 
                     case States.M:
-                        ByLettOfResWord(symb, out state, States.O2, 'o');
+                        ByReservedWordLetter(symb, out state, States.O2, 'o');
                         break;
 
                     case States.Identifier6:
                         {
-                            ++endOfIdent;
                             if (ByWhSpIdentAndClSqBr(symb, out state, States.Space5, States.Identifier6, States.ClosedSquareBracket2))
                             {
                                 sbForIdents.Append(symb);
                             }
                             else
                             {
-                                ++endOfIdent;
                                 sbForIdents.Append(newLine);
-                                CheckIdent(startOfIdent, endOfIdent, ref currPos, sbForIdents, ref state);
+                                CheckIdent(startOfIdent, ref currPos, sbForIdents, ref state);
                             }
                         }
                         break;
 
                     case States.FromOneToNine3:
                         {
-                            ++endOfInt;
                             if (ByWhSpNumbAndClSqBr(symb, out state, States.Space5, States.FromOneToNine3, States.ClosedSquareBracket2))
                             {
                                 sbForIntConsts.Append(symb);
                             }
                             else
                             {
-                                ++endOfInt;
                                 sbForIntConsts.Append(newLine);
-                                CheckInt(startOfInt, endOfInt, ref currPos, sbForIntConsts, ref state);
+                                CheckInt(startOfInt, ref currPos, sbForIntConsts, ref state);
                             }
                         }
                         break;
@@ -716,14 +726,12 @@ namespace App
                         {
                             ByFromOneToNine(symb, out state, States.FromOneToNine3);
                             sbForIntConsts.Append(symb);
-                            ++endOfInt;
                         }
                         break;
 
                     case States.Zero3:
                         {
                             sbForIntConsts.Append(newLine);
-                            endOfInt = endOfInt + 2;
                             ByWhSpAndClSqBr(symb, out state, States.Space5, States.ClosedSquareBracket2);
                         }
                         break;
@@ -760,7 +768,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateNumbersException(Resources.StateNumbersExceptionMessage);
                                 }
 
@@ -770,11 +777,11 @@ namespace App
                         break;
 
                     case States.I2:
-                        ByLettOfResWord(symb, out state, States.V, 'v');
+                        ByReservedWordLetter(symb, out state, States.V, 'v');
                         break;
 
                     case States.O2:
-                        ByLettOfResWord(symb, out state, States.V, 'd');
+                        ByReservedWordLetter(symb, out state, States.V, 'd');
                         break;
 
                     case States.E:
@@ -855,7 +862,6 @@ namespace App
                                         break;
 
                                     default:
-                                        state = States.Error;
                                         throw new StateFromOneToNine4Exception(Resources.StateFromOneToNine4ExceptionMessage);
                                 }
 
@@ -871,14 +877,13 @@ namespace App
                                 state = States.FromOneToNine4;
                                 sbForAnyConsts.Append(symb);
                             }
-                            switch (symb)
+                            else switch (symb)
                             {
                                 case ' ':
                                     state = States.PlusOrMinus;
                                     break;
 
                                 default:
-                                    state = States.Error;
                                     throw new IsNotOneToNineException(Resources.IsNotOneToNineExceptionMessage);
                             }
                         }
@@ -891,264 +896,270 @@ namespace App
 
             if (str.Length > currPos)
             {
-                state = States.Error;
-                throw new IndexOutOfRangeException(Resources.IndexOutOfRangeExceptionMessage);
+                throw new TrailingInputException(Resources.TrailingInputExceptionMessage);
             }
 
             return state == States.Finish;
         }
 
-        private static void ByLettOfResWord(char symb, out States currSt, States newSt, char lett)
+        /// <summary>
+        /// Переход по букве ключевого слова: символ должен совпасть с ожидаемой буквой.
+        /// </summary>
+        private static void ByReservedWordLetter(char symb, out States currentState, States nextState, char expectedLetter)
         {
-            if (symb == lett)
+            if (symb == expectedLetter)
             {
-                currSt = newSt;
+                currentState = nextState;
+                return;
             }
-            else
-            {
-                currSt = States.Error;
-                throw new WrongSymbOfResWordException(Resources.WrongSymbOfResWordExceptionMessage);
-            }
+
+            throw new WrongSymbOfResWordException(Resources.WrongSymbOfResWordExceptionMessage);
         }
 
-        private static void ByWhSp(char symb, out States currSt, States newSt)
+        /// <summary>
+        /// Переход по любому пробельному символу.
+        /// </summary>
+        private static void ByWhSp(char symb, out States currentState, States nextState)
         {
             if (char.IsWhiteSpace(symb))
             {
-                currSt = newSt;
+                currentState = nextState;
+                return;
             }
-            else
-            {
-                currSt = States.Error;
-                throw new IsNotWhSpException(Resources.IsNotWhSpExceptionMessage);
-            }
+
+            throw new IsNotWhSpException(Resources.IsNotWhSpExceptionMessage);
         }
 
-        private static bool ByWhSpAndIdent(char symb, out States currSt, States newSt1, States newSt2)
+        /// <summary>
+        /// Развилка «пробел либо начало идентификатора». Возвращает <see langword="true"/>,
+        /// если символ начал идентификатор и его стоит добавить в таблицу.
+        /// </summary>
+        private static bool ByWhSpAndIdent(char symb, out States currentState, States whitespaceState, States identifierState)
         {
             if (char.IsLetter(symb) || symb == '_')
             {
-                currSt = newSt2;
+                currentState = identifierState;
                 return true;
             }
 
             if (char.IsWhiteSpace(symb))
             {
-                currSt = newSt1;
-            }
-            else
-            {
-                currSt = States.Error;
-                throw new WrongIdentifierFirstSymbolException(Resources.WrongIdentifierFirstSymbolExceptionMessage);
+                currentState = whitespaceState;
+                return false;
             }
 
-            return false;
+            throw new WrongIdentifierFirstSymbolException(Resources.WrongIdentifierFirstSymbolExceptionMessage);
         }
 
-        private static int ByWhSpIdentAndIntConst(char symb, out States currSt, States newSt1, States newSt2, States newSt3, States newSt4, States newSt5)
+        /// <summary>
+        /// Развилка содержимого индексных скобок левой части: идентификатор,
+        /// целая константа, знак или пробел. Знак возврата — таблица, в которую
+        /// пойдёт символ: положительный — таблица идентификаторов,
+        /// отрицательный — таблица целых констант, ноль — ни одна.
+        /// </summary>
+        private static int ByWhSpIdentAndIntConst(char symb, out States currentState, States whitespaceState, States identifierState, States nonZeroDigitState, States minusState, States zeroState)
         {
             if (char.IsLetter(symb) || symb == '_')
             {
-                currSt = newSt2;
+                currentState = identifierState;
                 return 1;
             }
 
             if (symb == '0')
             {
-                currSt = newSt5;
+                currentState = zeroState;
                 return -1;
             }
 
             if (char.IsDigit(symb))
             {
-                currSt = newSt3;
+                currentState = nonZeroDigitState;
                 return -1;
             }
 
             switch (symb)
             {
                 case ' ':
-                    currSt = newSt1;
+                    currentState = whitespaceState;
                     break;
 
                 case '-':
-                    currSt = newSt4;
+                    currentState = minusState;
                     return -1;
 
                 default:
-                    currSt = States.Error;
-                    string newLine = Environment.NewLine;
                     throw new IsNotWhSpIdentAndIntConstException(Resources.IsNotWhSpIdentAndIntConstExceptionMessage);
             }
 
             return 0;
         }
 
-        private static bool ByWhSpIdentAndClSqBr(char symb, out States currSt, States newSt1, States newSt2, States newSt3)
+        /// <summary>
+        /// Развилка «идентификатор, пробел или закрывающая скобка» внутри индексных скобок.
+        /// </summary>
+        private static bool ByWhSpIdentAndClSqBr(char symb, out States currentState, States whitespaceState, States valueState, States closedBracketState)
         {
             if (char.IsLetterOrDigit(symb) || symb == '_')
             {
-                currSt = newSt2;
+                currentState = valueState;
                 return true;
             }
 
             switch (symb)
             {
                 case ' ':
-                    currSt = newSt1;
+                    currentState = whitespaceState;
                     break;
 
                 case ']':
-                    currSt = newSt3;
+                    currentState = closedBracketState;
                     break;
 
                 default:
-                    currSt = States.Error;
                     throw new IsNotWhSpIdentAndClSqBrException(Resources.IsNotWhSpIdentAndClSqBrExceptionMessage);
             }
 
             return false;
         }
 
-        private static bool ByWhSpNumbAndClSqBr(char symb, out States currSt, States newSt1, States newSt2, States newSt3)
+        /// <summary>
+        /// Развилка «цифра, пробел или закрывающая скобка» для целой константы в скобках.
+        /// </summary>
+        private static bool ByWhSpNumbAndClSqBr(char symb, out States currentState, States whitespaceState, States valueState, States closedBracketState)
         {
             if (char.IsDigit(symb))
             {
-                currSt = newSt2;
+                currentState = valueState;
                 return true;
             }
 
             switch (symb)
             {
                 case ' ':
-                    currSt = newSt1;
+                    currentState = whitespaceState;
                     break;
 
                 case ']':
-                    currSt = newSt3;
+                    currentState = closedBracketState;
                     break;
 
                 default:
-                    currSt = States.Error;
-                    string newLine = Environment.NewLine;
                     throw new IsNotWhSpNumbAndClSqBrException(Resources.IsNotWhSpNumbAndClSqBrExceptionMessage);
             }
 
             return false;
         }
 
-        private static void ByFromOneToNine(char symb, out States currSt, States newSt)
+        /// <summary>
+        /// Первая цифра целого: нуля среди них быть не может.
+        /// </summary>
+        private static void ByFromOneToNine(char symb, out States currentState, States digitState)
         {
             if (char.IsDigit(symb) && symb != '0')
             {
-                currSt = newSt;
+                currentState = digitState;
+                return;
             }
-            else
-            {
-                currSt = States.Error;
-                throw new IsNotOneToNineException(Resources.IsNotOneToNineExceptionMessage);
-            }
+
+            throw new IsNotOneToNineException(Resources.IsNotOneToNineExceptionMessage);
         }
 
-        private static void ByWhSpAndClSqBr(char symb, out States currSt, States newSt1, States newSt2)
+        /// <summary>
+        /// Развилка «пробел или закрывающая скобка» после целой константы.
+        /// </summary>
+        private static void ByWhSpAndClSqBr(char symb, out States currentState, States whitespaceState, States closedBracketState)
         {
             switch (symb)
             {
                 case ' ':
-                    currSt = newSt1;
+                    currentState = whitespaceState;
                     break;
 
                 case ']':
-                    currSt = newSt2;
+                    currentState = closedBracketState;
                     break;
 
                 default:
-                    currSt = States.Error;
                     throw new IsNotWhSpAndClSqBrException(Resources.IsNotWhSpAndClSqBrExceptionMessage);
             }
         }
 
-        private static void ByWhSpOpsAndSemicolon(char symb, out States currSt, States newSt1, States newSt2, States newSt3)
+        /// <summary>
+        /// Развилка «пробел, арифметическая операция или конец оператора» после
+        /// правой части.
+        /// </summary>
+        private static void ByWhSpOpsAndSemicolon(char symb, out States currentState, States whitespaceState, States operatorState, States finishState)
         {
             switch (symb)
             {
                 case ' ':
-                    currSt = newSt1;
+                    currentState = whitespaceState;
                     break;
 
                 case '+':
                 case '-':
                 case '*':
                 case '/':
-                    currSt = newSt2;
+                    currentState = operatorState;
                     break;
 
                 case ';':
-                    currSt = newSt3;
+                    currentState = finishState;
                     break;
 
                 default:
-                    currSt = States.Error;
-
                     throw new IsNotWhSpOrOpsOrSemicolonException(Resources.IsNotWhSpOrOpsOrSemicolonExceptionMessage);
             }
         }
 
-        private static void CheckIdent(int startOfIdent, int endOfIdent, ref int pos, StringBuilder sbForIdents, ref States currSt)
+        /// <summary>
+        /// Проверка идентификатора по накопителю: длина и совпадение с ключевым словом.
+        /// Позиция курсора смещается к началу токена, чтобы указатель встал на него.
+        /// </summary>
+        private static void CheckIdent(int startOfIdent, ref int pos, StringBuilder sbForIdents, ref States currentState)
         {
-            int diff = endOfIdent - startOfIdent - 1; // поскольку два символа
-            string str = sbForIdents.ToString(startOfIdent, diff);
-            pos = pos - diff;
+            int length = sbForIdents.Length - Environment.NewLine.Length - startOfIdent;
+            string ident = sbForIdents.ToString(startOfIdent, length);
 
-            if (diff > LENGTH_OF_IDENT)
-            {
-                currSt = States.Error;
-                throw new IndexOutOfRangeException("Ошибка. Длина константы больше " + LENGTH_OF_IDENT + ".");
-            }
-            else if (str == "DO")
-            {
-                currSt = States.Error;
-                throw new MathchedIdentWithResWordException("Ошибка. Идентификатор совпадает с ключевым словом DO.");
-            }
-            else if (str == "div")
-            {
-                currSt = States.Error;
-                throw new MathchedIdentWithResWordException("Ошибка. Идентификатор совпадает с ключевым словом div.");
-            }
-            else if (str == "mod")
-            {
-                currSt = States.Error;
-                throw new MathchedIdentWithResWordException("Ошибка. Идентификатор совпадает с ключевым словом mod.");
-            }
-            else if (str == "WITH")
-            {
-                currSt = States.Error;
-                throw new MathchedIdentWithResWordException("Ошибка. Идентификатор совпадает с ключевым словом WITH.");
-            }
-            else { }
+            pos -= length;
 
-            pos = pos + diff;
-        }
-
-        private static void CheckInt(int startOfInt, int endOfInt, ref int pos, StringBuilder sbForIntConsts, ref States currSt)
-        {
-            int diff = endOfInt - startOfInt - 1;
-            pos = pos - diff;
-
-            if (int.TryParse(sbForIntConsts.ToString(startOfInt, diff), out int verNumb))
+            if (length > LENGTH_OF_IDENT)
             {
-                if (verNumb > MAX_INT || verNumb < MIN_INT)
+                throw new IdentifierTooLongException(string.Format(Resources.IdentifierTooLongExceptionMessage, LENGTH_OF_IDENT));
+            }
+
+            foreach (string reserved in ReservedWords)
+            {
+                if (ident == reserved)
                 {
-                    currSt = States.Error;
-                    throw new IndexOutOfRangeException("Ошибка. Целочисленная константа вышла за границы допустимого диапазона от " + MIN_INT + " до " + MAX_INT + ".");
+                    throw new MatchedIdentWithResWordException(string.Format(Resources.MatchedIdentWithResWordExceptionMessage, reserved));
                 }
             }
-            else
+
+            pos += length;
+        }
+
+        /// <summary>
+        /// Проверка целой константы из индексных скобок: разбор и диапазон языка.
+        /// </summary>
+        private static void CheckInt(int startOfInt, ref int pos, StringBuilder sbForIntConsts, ref States currentState)
+        {
+            int length = sbForIntConsts.Length - Environment.NewLine.Length - startOfInt;
+
+            pos -= length;
+
+            if (!int.TryParse(sbForIntConsts.ToString(startOfInt, length), out int value))
             {
-                throw new Exception("Ошибка в Int32.TryParse().");
+                throw new MalformedIntegerConstantException(Resources.MalformedIntegerConstantExceptionMessage);
             }
 
-            pos = pos + diff;
+            if (value > MAX_INT || value < MIN_INT)
+            {
+                throw new IntegerConstantOutOfRangeException(
+                    string.Format(Resources.IntegerConstantOutOfRangeExceptionMessage, MIN_INT, MAX_INT));
+            }
+
+            pos += length;
         }
     }
 }

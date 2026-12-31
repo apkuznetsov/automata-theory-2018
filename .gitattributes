@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.cs text eol=lf
+*.resx text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.sln text eol=lf
+*.md text eol=lf
+*.sh text eol=lf merge=binary
+*.csv text eol=lf
+*.dot text eol=lf
+*.mmd text eol=lf
+*.xml text eol=lf
+*.png binary
+*.gif binary
+*.jpg binary
+*.ico binary

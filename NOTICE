@@ -1,0 +1,14 @@
+automata-theory-2018
+Copyright 2018, 2026 Andrey Kuznetsov
+
+Parts of this work were written in 2018 as a university assignment on automata
+theory and formal languages. The 2018 submission is preserved unchanged under
+legacy/ (Windows Forms sources, the original resource file and the original
+readme text).
+
+Files under src/, tests/, tools/ and scripts/ are modified versions of that
+submission: the parser was ported to a cross-platform target, the missing
+message resources were restored, and the defects enumerated in the
+"Known limitations" section of README were corrected. Per Section 4 of the
+Apache License, Version 2.0, these files carry notices stating that they were
+changed from the original.

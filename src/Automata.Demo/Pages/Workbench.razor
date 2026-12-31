@@ -1,0 +1,190 @@
+@using System.Globalization
+@using Automata.Analyzer
+@using Automata.Analyzer.Properties
+@using Core = Automata.Analyzer.Analyzer
+
+<div class="wrap">
+    <header>
+        <h1>@T("title")</h1>
+        <p>@T("subtitle")</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" value="@input" @oninput="OnInput" @onkeydown="OnKeyDown"
+               placeholder="@T("placeholder")" class="@(rejected ? "rejected" : "")" />
+        <select aria-label="Examples" value="@selectedPreset" @onchange="OnPreset">
+            <option value="">@T("examples")</option>
+            @for (var i = 0; i < Presets.Length; i++)
+            {
+                <option value="@i">@($"{T("example")} {i + 1}")</option>
+            }
+        </select>
+        <button class="primary" @onclick="Parse">@T("parse")</button>
+        <button @onclick="Clear">@T("clear")</button>
+        <button @onclick="ToggleLanguage">@T("switch")</button>
+    </div>
+
+    @if (emptyInput)
+    {
+        <p class="hint">@T("emptyLine")</p>
+    }
+    else if (result is not null)
+    {
+        if (result.Success)
+        {
+            <div class="tables">
+                <div class="table">
+                    <h3>@T("identifiers")</h3>
+                    <div class="values">@Join(result.Identifiers)</div>
+                </div>
+                <div class="table">
+                    <h3>@T("intConstants")</h3>
+                    <div class="values">@Join(result.IntConstants)</div>
+                </div>
+                <div class="table">
+                    <h3>@T("anyConstants")</h3>
+                    <div class="values">@Join(result.OtherConstants)</div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="rejection">
+                <div class="message">@result.ErrorMessage</div>
+                <div>@string.Format(CultureInfo.CurrentCulture, T("position"), result.ErrorPosition)</div>
+                <div class="echo">@Before<mark>@Mark</mark>@After</div>
+            </div>
+        }
+    }
+
+    <p class="hint">@T("footer") <a href="https://github.com/apkuznetsov/automata-theory-2018">apkuznetsov/automata-theory-2018</a></p>
+</div>
+
+@code {
+    private static readonly string[] Presets =
+    {
+        "WITH A DO B := 13.3E - 10;",
+        "WITH A, B DO C := 'текст';",
+        "WITH A.D DO L := 18.1 + D;",
+        "WITH A.D, C.M DO _A_N [-3] := 3E + 2 - _D1 [ I ];",
+    };
+
+    private static readonly Dictionary<string, Dictionary<string, string>> Labels = new()
+    {
+        ["ru"] = new()
+        {
+            ["title"] = "Теория автоматов и формальных языков (2018) — демо",
+            ["subtitle"] = "Разбор цепочек автоматного языка операторов присоединения Turbo Pascal. Работает на том же коде, что консоль и окно программы.",
+            ["placeholder"] = "например: WITH A DO B := 18.1 + D;",
+            ["examples"] = "Примеры задания",
+            ["example"] = "Пример",
+            ["parse"] = "Разобрать",
+            ["clear"] = "Очистить",
+            ["switch"] = "English",
+            ["identifiers"] = "Идентификаторы",
+            ["intConstants"] = "Целые константы",
+            ["anyConstants"] = "Константы любые",
+            ["none"] = "нет",
+            ["position"] = "Позиция в строке: {0}",
+            ["emptyLine"] = "Пустая строка пропущена.",
+            ["footer"] = "Исходники, тесты и описание автомата:",
+        },
+        ["en"] = new()
+        {
+            ["title"] = "Automata Theory and Formal Languages (2018) — demo",
+            ["subtitle"] = "Parses chains of the automaton language of Turbo Pascal assignment statements. Runs on the same code as the console and the desktop window.",
+            ["placeholder"] = "for example: WITH A DO B := 18.1 + D;",
+            ["examples"] = "Assignment examples",
+            ["example"] = "Example",
+            ["parse"] = "Parse",
+            ["clear"] = "Clear",
+            ["switch"] = "Русский",
+            ["identifiers"] = "Identifiers",
+            ["intConstants"] = "Integer constants",
+            ["anyConstants"] = "Other constants",
+            ["none"] = "none",
+            ["position"] = "Position in the string: {0}",
+            ["emptyLine"] = "Empty line skipped.",
+            ["footer"] = "Source, tests and the automaton description:",
+        },
+    };
+
+    private string language = "en";
+    private string input = string.Empty;
+    private string selectedPreset = string.Empty;
+    private AnalysisResult? result;
+    private bool emptyInput;
+
+    private bool rejected => result is not null && !result.Success;
+
+    private string T(string key) => Labels[language][key];
+
+    private void OnInput(ChangeEventArgs e) => input = e.Value?.ToString() ?? string.Empty;
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            Parse();
+        }
+    }
+
+    private void OnPreset(ChangeEventArgs e)
+    {
+        var raw = e.Value?.ToString();
+        if (int.TryParse(raw, out var index) && index >= 0 && index < Presets.Length)
+        {
+            input = Presets[index];
+            selectedPreset = raw ?? string.Empty;
+            Parse();
+        }
+    }
+
+    private void ToggleLanguage() => SetLanguage(language == "en" ? "ru" : "en");
+
+    private void SetLanguage(string culture)
+    {
+        language = culture;
+        Resources.Culture = new CultureInfo(culture);
+        if (result is not null && !emptyInput)
+        {
+            Parse();
+        }
+    }
+
+    private void Parse()
+    {
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            emptyInput = true;
+            result = null;
+            return;
+        }
+
+        emptyInput = false;
+        result = Core.Analyze(input);
+    }
+
+    private void Clear()
+    {
+        input = string.Empty;
+        selectedPreset = string.Empty;
+        result = null;
+        emptyInput = false;
+    }
+
+    private string Join(IReadOnlyList<string> values)
+        => values.Count == 0 ? T("none") : string.Join(", ", values);
+
+    private string Before => rejected && result!.ErrorPosition >= 0 && result.ErrorPosition < input.Length
+        ? input[..result.ErrorPosition]
+        : input;
+
+    private string Mark => rejected && result!.ErrorPosition >= 0 && result.ErrorPosition < input.Length
+        ? input[result.ErrorPosition].ToString()
+        : string.Empty;
+
+    private string After => rejected && result!.ErrorPosition >= 0 && result.ErrorPosition < input.Length
+        ? input[(result.ErrorPosition + 1)..]
+        : string.Empty;
+}

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the pinned .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore AutomataTheory.sln
+
+      - name: Build
+        run: dotnet build AutomataTheory.sln -c Release --no-restore
+
+      - name: Test
+        run: |
+          set -euo pipefail
+          export DOTNET_CLI_UI_LANGUAGE=en
+          dotnet test AutomataTheory.sln -c Release --nologo | tee /tmp/check.log
+          grep -E '^(Passed!|Failed!)' /tmp/check.log
+          grep -oE 'Failed: +[0-9]+, Passed: +[0-9]+, Skipped: +[0-9]+, Total: +[0-9]+' /tmp/check.log \
+            | awk '{f+=$2; p+=$4; s+=$6; t+=$8} END { printf "SUM Failed:%d Passed:%d Skipped:%d Total:%d\n", f, p, s, t; exit !(t >= 95 && f == 0 && s == 0) }'
+
+      - name: Smoke
+        run: bash scripts/smoke.sh
+
+      - name: Upload smoke log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke
+          path: /tmp/smoke.log
