@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PromptLine" xml:space="preserve">
+    <value>Enter a chain (Ctrl-D to quit):</value>
+  </data>
+  <data name="EmptyLineHint" xml:space="preserve">
+    <value>Empty line skipped.</value>
+  </data>
+  <data name="PositionHint" xml:space="preserve">
+    <value>Position in the string: {0}</value>
+  </data>
+  <data name="IdentifiersLabel" xml:space="preserve">
+    <value>Identifiers</value>
+  </data>
+  <data name="IntConstantsLabel" xml:space="preserve">
+    <value>Integer constants</value>
+  </data>
+  <data name="AnyConstantsLabel" xml:space="preserve">
+    <value>Other constants</value>
+  </data>
+  <data name="NoneValue" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="InvalidStatement" xml:space="preserve">
+    <value>Statement not accepted: expected form is WITH &lt;variable&gt; DO &lt;assignment statement&gt;;</value>
+  </data>
+</root>

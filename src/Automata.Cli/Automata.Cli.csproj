@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Automata.Cli</AssemblyName>
+    <RootNamespace>Automata.Cli</RootNamespace>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <NeutralResourcesLanguage>ru</NeutralResourcesLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Automata.Analyzer\Automata.Analyzer.csproj" />
+  </ItemGroup>
+
+</Project>

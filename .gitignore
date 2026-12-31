@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+TestResults/
+*.user
+*.suo
+.DS_Store
+.dsh*
+.kilo/
+.kilocode/
+AGENTS.md

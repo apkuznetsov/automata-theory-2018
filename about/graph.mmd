@@ -1,0 +1,182 @@
+stateDiagram-v2
+  Start : Start
+  Error : Error
+  W : W
+  I1 : I1
+  T : T
+  H : H
+  Space1 : Space1
+  Identifier1 : Identifier1
+  Comma : Comma
+  Space2 : Space2
+  Dot1 : Dot1
+  Identifier2 : Identifier2
+  Identifier3 : Identifier3
+  Colon : Colon
+  ClosedSquareBracket1 : ClosedSquareBracket1
+  D1 : D1
+  O1 : O1
+  Space3 : Space3
+  OpenSquareBracket1 : OpenSquareBracket1
+  Identifier4 : Identifier4
+  FromOneToNine1 : FromOneToNine1
+  Minus1 : Minus1
+  Zero1 : Zero1
+  Space4 : Space4
+  EqualsSign : EqualsSign
+  Identifier5 : Identifier5
+  SingleQuotationMark1 : SingleQuotationMark1
+  Space6 : Space6
+  OpenSquareBracket2 : OpenSquareBracket2
+  SingleQuotationMark2 : SingleQuotationMark2
+  AnySymbol : AnySymbol
+  Dot2 : Dot2
+  FromOneToNine2 : FromOneToNine2
+  Minus2 : Minus2
+  Zero2 : Zero2
+  E : E
+  V : V
+  D2 : D2
+  M : M
+  Identifier6 : Identifier6
+  FromOneToNine3 : FromOneToNine3
+  Minus3 : Minus3
+  Zero3 : Zero3
+  Numbers : Numbers
+  I2 : I2
+  O2 : O2
+  ClosedSquareBracket2 : ClosedSquareBracket2
+  Space5 : Space5
+  Zero4 : Zero4
+  FromOneToNine4 : FromOneToNine4
+  PlusOrMinus : PlusOrMinus
+  Finish : Finish
+  AnySymbol --> AnySymbol: апостроф
+  AnySymbol --> SingleQuotationMark2: апостроф
+  ClosedSquareBracket1 --> ClosedSquareBracket1: пробел
+  ClosedSquareBracket1 --> Colon:  
+  ClosedSquareBracket1 --> OpenSquareBracket1: [
+  ClosedSquareBracket2 --> EqualsSign: операция
+  ClosedSquareBracket2 --> Finish: ;
+  ClosedSquareBracket2 --> Space6: пробел
+  Colon --> EqualsSign: =
+  Comma --> Comma: пробел
+  Comma --> Identifier1: буква или _
+  D1 --> O1: буква O
+  D2 --> I2: буква i
+  Dot1 --> Identifier2: буква или _
+  Dot2 --> E: E
+  Dot2 --> Numbers: цифра
+  E --> E: -
+  E --> E: пробел
+  E --> FromOneToNine4: цифра
+  E --> PlusOrMinus: -
+  E --> Zero4: 0
+  EqualsSign --> Dot2: .
+  EqualsSign --> EqualsSign: пробел
+  EqualsSign --> FromOneToNine2: цифра
+  EqualsSign --> Identifier5: буква или _
+  EqualsSign --> Minus2: -
+  EqualsSign --> SingleQuotationMark1: апостроф
+  EqualsSign --> Zero2: 0
+  FromOneToNine1 --> ClosedSquareBracket1: ]
+  FromOneToNine1 --> FromOneToNine1: цифра
+  FromOneToNine1 --> Space4: пробел
+  FromOneToNine2 --> Dot2: .
+  FromOneToNine2 --> E: E
+  FromOneToNine2 --> EqualsSign: /
+  FromOneToNine2 --> Finish: ;
+  FromOneToNine2 --> FromOneToNine2: цифра
+  FromOneToNine2 --> Space6: пробел
+  FromOneToNine3 --> ClosedSquareBracket2: ]
+  FromOneToNine3 --> FromOneToNine3: цифра
+  FromOneToNine3 --> Space5: пробел
+  FromOneToNine4 --> EqualsSign: /
+  FromOneToNine4 --> Finish: ;
+  FromOneToNine4 --> FromOneToNine4: цифра
+  FromOneToNine4 --> Space6: пробел
+  H --> Space1: пробел
+  I1 --> T: буква T
+  I2 --> V: буква v
+  Identifier1 --> Comma: буква, цифра или _
+  Identifier1 --> Dot1: буква, цифра или _
+  Identifier1 --> Identifier1: буква, цифра или _
+  Identifier1 --> Space2: буква, цифра или _
+  Identifier2 --> Comma: буква, цифра или _
+  Identifier2 --> Identifier2: буква, цифра или _
+  Identifier2 --> Space2: буква, цифра или _
+  Identifier3 --> ClosedSquareBracket1: буква, цифра или _
+  Identifier3 --> Colon: буква, цифра или _
+  Identifier3 --> Identifier3: буква, цифра или _
+  Identifier3 --> OpenSquareBracket1: буква, цифра или _
+  Identifier4 --> ClosedSquareBracket1: ]
+  Identifier4 --> Identifier4: буква или цифра
+  Identifier4 --> Space4: пробел
+  Identifier5 --> EqualsSign: буква, цифра или _
+  Identifier5 --> Finish: буква, цифра или _
+  Identifier5 --> Identifier5: буква, цифра или _
+  Identifier5 --> OpenSquareBracket2: буква, цифра или _
+  Identifier5 --> Space6: буква, цифра или _
+  Identifier6 --> ClosedSquareBracket2: ]
+  Identifier6 --> Identifier6: буква или цифра
+  Identifier6 --> Space5: пробел
+  M --> O2: буква o
+  Minus1 --> FromOneToNine1: 1-9
+  Minus2 --> Dot2: .
+  Minus2 --> FromOneToNine2: цифра 1-9
+  Minus3 --> FromOneToNine3: 1-9
+  Numbers --> E: E
+  Numbers --> EqualsSign: /
+  Numbers --> Finish: ;
+  Numbers --> Numbers: цифра
+  Numbers --> Space6: пробел
+  O1 --> Space3: пробел
+  O2 --> V: буква d
+  OpenSquareBracket1 --> FromOneToNine1: 1-9
+  OpenSquareBracket1 --> Identifier4: буква или _
+  OpenSquareBracket1 --> Minus1: минус
+  OpenSquareBracket1 --> OpenSquareBracket1: пробел
+  OpenSquareBracket1 --> Zero1: 0
+  OpenSquareBracket2 --> FromOneToNine3: 1-9
+  OpenSquareBracket2 --> Identifier6: буква или _
+  OpenSquareBracket2 --> Minus3: минус
+  OpenSquareBracket2 --> OpenSquareBracket2: пробел
+  OpenSquareBracket2 --> Zero3: 0
+  PlusOrMinus --> FromOneToNine4: цифра 1-9
+  PlusOrMinus --> PlusOrMinus: пробел
+  SingleQuotationMark1 --> AnySymbol: апостроф
+  SingleQuotationMark1 --> SingleQuotationMark2: апостроф
+  SingleQuotationMark2 --> Finish: ;
+  SingleQuotationMark2 --> SingleQuotationMark2: пробел
+  Space1 --> Identifier1: буква или _
+  Space1 --> Space1: пробел
+  Space2 --> Comma: ,
+  Space2 --> D1: D
+  Space2 --> Space2: пробел
+  Space3 --> Identifier3: буква или _
+  Space3 --> Space3: пробел
+  Space4 --> ClosedSquareBracket1: ]
+  Space4 --> Space4: пробел
+  Space5 --> ClosedSquareBracket2: ]
+  Space5 --> Space5: пробел
+  Space6 --> D2: d
+  Space6 --> EqualsSign: /
+  Space6 --> Finish: ;
+  Space6 --> M: m
+  Space6 --> OpenSquareBracket2: [
+  Space6 --> Space6: пробел
+  Start --> W: буква W
+  T --> H: буква H
+  V --> EqualsSign: пробел
+  W --> I1: буква I
+  Zero1 --> ClosedSquareBracket1: ]
+  Zero1 --> Space4: пробел
+  Zero2 --> Dot2: .
+  Zero2 --> EqualsSign: /
+  Zero2 --> Finish: ;
+  Zero2 --> Space6: пробел
+  Zero3 --> ClosedSquareBracket2: ]
+  Zero3 --> Space5: пробел
+  Zero4 --> EqualsSign: операция
+  Zero4 --> Finish: ;
+  Zero4 --> Space6: пробел

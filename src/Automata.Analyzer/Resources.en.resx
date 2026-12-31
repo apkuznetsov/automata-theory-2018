@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EmptyInputExceptionMessage" xml:space="preserve">
+    <value>Empty input. Enter a statement: WITH &lt;variable&gt; DO &lt;assignment statement&gt;;</value>
+  </data>
+  <data name="StateIdentifier1ExceptionMessage" xml:space="preserve">
+    <value>An identifier may end with a space, a dot or a comma.</value>
+  </data>
+  <data name="StateSpace2ExceptionMessage" xml:space="preserve">
+    <value>After a variable a space, a comma or the keyword DO is expected.</value>
+  </data>
+  <data name="WrongIdentifierFirstSymbolExceptionMessage" xml:space="preserve">
+    <value>An identifier must start with a letter or an underscore.</value>
+  </data>
+  <data name="StateIdentifier2ExceptionMessage" xml:space="preserve">
+    <value>After a qualified identifier a space or a comma is expected.</value>
+  </data>
+  <data name="StateIdentifier3ExceptionMessage" xml:space="preserve">
+    <value>After the left operand a space, an opening bracket or a colon is expected.</value>
+  </data>
+  <data name="StateColonExceptionMessage" xml:space="preserve">
+    <value>After a colon an equals sign is expected.</value>
+  </data>
+  <data name="StateClosedSquareBracket1ExceptionMessage" xml:space="preserve">
+    <value>After a closing bracket a space, a colon or an opening bracket is expected.</value>
+  </data>
+  <data name="StateEqualsSignExceptionMessage" xml:space="preserve">
+    <value>After the equals sign an identifier, a constant, an apostrophe or a sign is expected.</value>
+  </data>
+  <data name="StateIdentifier5ExceptionMessage" xml:space="preserve">
+    <value>After an identifier in the right-hand part a space, a bracket, an arithmetic operator or a semicolon is expected.</value>
+  </data>
+  <data name="StateFromOneToNine2ExceptionMessage" xml:space="preserve">
+    <value>In a number a digit, a dot, an exponent, a space, an operator or a semicolon is expected.</value>
+  </data>
+  <data name="IsNotOneToNineExceptionMessage" xml:space="preserve">
+    <value>After a sign a digit from 1 to 9 is expected.</value>
+  </data>
+  <data name="StateZero2ExceptionMessage" xml:space="preserve">
+    <value>After a zero a dot, a space, an arithmetic operator or a semicolon is expected.</value>
+  </data>
+  <data name="StateSpace6Message" xml:space="preserve">
+    <value>After the right-hand part a space, an arithmetic operator, div, mod, a bracket or a semicolon is expected.</value>
+  </data>
+  <data name="StateSingleQuotationMark2ExceptionMessage" xml:space="preserve">
+    <value>After a closing apostrophe a space or a semicolon is expected.</value>
+  </data>
+  <data name="StateDot2ExceptionMessage" xml:space="preserve">
+    <value>After a dot a digit or an exponent sign is expected.</value>
+  </data>
+  <data name="StateNumbersExceptionMessage" xml:space="preserve">
+    <value>In a fractional part a digit, an exponent, a space, an operator or a semicolon is expected.</value>
+  </data>
+  <data name="StateEExceptionMessage" xml:space="preserve">
+    <value>After the exponent letter a digit, a sign or a space is expected.</value>
+  </data>
+  <data name="StateFromOneToNine4ExceptionMessage" xml:space="preserve">
+    <value>In an exponent a digit, a space, an operator or a semicolon is expected.</value>
+  </data>
+  <data name="TrailingInputExceptionMessage" xml:space="preserve">
+    <value>Unprocessed characters remain after the semicolon.</value>
+  </data>
+  <data name="WrongSymbOfResWordExceptionMessage" xml:space="preserve">
+    <value>Wrong character in a keyword.</value>
+  </data>
+  <data name="IsNotWhSpExceptionMessage" xml:space="preserve">
+    <value>A space is expected.</value>
+  </data>
+  <data name="IsNotWhSpIdentAndIntConstExceptionMessage" xml:space="preserve">
+    <value>Inside index brackets an identifier, an integer constant, a sign or a space is expected.</value>
+  </data>
+  <data name="IsNotWhSpIdentAndClSqBrExceptionMessage" xml:space="preserve">
+    <value>Inside brackets an identifier, a character, a space or a closing bracket is expected.</value>
+  </data>
+  <data name="IsNotWhSpNumbAndClSqBrExceptionMessage" xml:space="preserve">
+    <value>Inside brackets a digit, a space or a closing bracket is expected.</value>
+  </data>
+  <data name="IsNotWhSpAndClSqBrExceptionMessage" xml:space="preserve">
+    <value>A space or a closing bracket is expected.</value>
+  </data>
+  <data name="IsNotWhSpOrOpsOrSemicolonExceptionMessage" xml:space="preserve">
+    <value>A space, an arithmetic operator or a semicolon is expected.</value>
+  </data>
+  <data name="IdentifierTooLongExceptionMessage" xml:space="preserve">
+    <value>The identifier is longer than {0} characters.</value>
+  </data>
+  <data name="IntegerConstantOutOfRangeExceptionMessage" xml:space="preserve">
+    <value>The integer constant is outside the range {0} to {1}.</value>
+  </data>
+  <data name="MalformedIntegerConstantExceptionMessage" xml:space="preserve">
+    <value>The integer constant was not parsed as a number.</value>
+  </data>
+  <data name="MatchedIdentWithResWordExceptionMessage" xml:space="preserve">
+    <value>The identifier matches the keyword "{0}".</value>
+  </data>
+  <data name="InvalidStatementMessage" xml:space="preserve">
+    <value>Invalid statement. The statement has the form: WITH &lt;variable&gt; DO &lt;assignment statement&gt;;</value>
+  </data>
+</root>

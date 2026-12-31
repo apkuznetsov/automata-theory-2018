@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Automata.Analyzer</AssemblyName>
+    <RootNamespace>Automata.Analyzer</RootNamespace>
+    <NeutralResourcesLanguage>ru</NeutralResourcesLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Automata.Analyzer.Tests" />
+  </ItemGroup>
+
+
+</Project>

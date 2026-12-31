@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Parser for the automaton language of Turbo Pascal assignment operators</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+  <data name="LanguageRu" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="LanguageEn" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="ThemeToggle" xml:space="preserve">
+    <value>Dark theme</value>
+  </data>
+  <data name="InputGroupHeader" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="InputWatermark" xml:space="preserve">
+    <value>for example: WITH A DO B := 18.1 + D;</value>
+  </data>
+  <data name="Analyze" xml:space="preserve">
+    <value>Analyze</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="PresetLabel" xml:space="preserve">
+    <value>Examples:</value>
+  </data>
+  <data name="OutputLabel" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="TablesLabel" xml:space="preserve">
+    <value>Identifier and constant tables</value>
+  </data>
+  <data name="Author" xml:space="preserve">
+    <value>Kuznetsov, group 6213 (2018)</value>
+  </data>
+  <data name="Identifiers" xml:space="preserve">
+    <value>Identifiers</value>
+  </data>
+  <data name="IntConstants" xml:space="preserve">
+    <value>Integer constants</value>
+  </data>
+  <data name="AnyConstants" xml:space="preserve">
+    <value>Other constants</value>
+  </data>
+  <data name="NoneValue" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="PositionHint" xml:space="preserve">
+    <value>Position in the string: {0}</value>
+  </data>
+  <data name="EmptyInput" xml:space="preserve">
+    <value>Enter any string.</value>
+  </data>
+  <data name="InvalidStatement" xml:space="preserve">
+    <value>Invalid statement. The statement has the form: WITH &lt;variable&gt; DO &lt;assignment statement&gt;;</value>
+  </data>
+  <data name="AboutText" xml:space="preserve">
+    <value>Automaton parsing of the assignment-operator language of Turbo Pascal.
+
+WITH &lt;variable&gt; DO &lt;assignment statement&gt;;
+&lt;variable&gt; ::= &lt;identifier&gt; [ , &lt;identifier&gt; ] | &lt;identifier&gt; . &lt;identifier&gt;
+&lt;assignment statement&gt; ::= &lt;left part&gt; := &lt;right part&gt;
+&lt;left part&gt; ::= &lt;identifier&gt; [ { [ &lt;identifier&gt; ] [ &lt;integer constant&gt; ] } ]
+&lt;right part&gt; ::= &lt;operator&gt; [ &lt;operation&gt; &lt;operator&gt; ]
+&lt;operation&gt; ::= + | - | / | * | div | mod
+
+An identifier starts with a letter or an underscore, is at most 8 characters long and does not match the keywords WITH, DO, div, mod. An integer constant ranges from -32768 to +32767.
+The program builds identifier and constant tables and reports the position of a rejection.</value>
+  </data>
+</root>
